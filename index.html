@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyería Oro Laminado</title>
+
+<style>
+/* RESET Y FUENTES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #fff8f0;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background-color: #bfa06e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* BOTÓN FLUTUANTE MENÚ */
+.boton-menu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #8c6c3d;
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    font-size: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* MENÚ LATERAL */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background-color: #bfa06e;
+    padding: 20px;
+    transition: right 0.3s ease;
+    z-index: 999;
+}
+
+.menu-lateral.activo {
+    right: 0;
+}
+
+.menu-lateral h2 {
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.menu-lateral button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: white;
+    color: #8c6c3d;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CONTENIDO */
+.contenido {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* DESCRIPCIÓN */
+.descripcion {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.descripcion p {
+    margin-top: 10px;
+}
+
+/* PRODUCTOS */
+.productos {
+    display: none;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.productos.activo {
+    display: flex;
+}
+
+.producto {
+    background-color: white;
+    width: 220px;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.producto h3 {
+    margin: 10px 0;
+    color: #6b4f2f;
+}
+
+.producto button {
+    background-color: #bfa06e;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CONTACTO */
+.contacto {
+    text-align: center;
+    margin-top: 100px;
+    padding-top: 40px;
+    border-top: 2px solid #bfa06e;
+}
+
+.contacto a {
+    background-color: #25d366;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 25px; /* separa del texto */
+}
+
+/* MODAL PRODUCTO */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+}
+
+.modal-contenido {
+    background: white;
+    max-width: 500px;
+    width: 90%; /* que se adapte a pantallas pequeñas */
+    max-height: 90vh; /* altura máxima de la ventana */
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+    overflow-y: auto; /* permite scroll si contenido es grande */
+    animation: aparecer 0.3s ease;
+}
+
+.imagen-principal {
+    width: 100%;       /* ajusta al ancho del modal */
+    height: auto;      /* mantiene proporción */
+    max-height: 60vh;  /* nunca más alta que la pantalla */
+    border-radius: 10px;
+    object-fit: contain; /* asegura que no se corte */
+}
+
+
+.cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.imagen-principal {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.miniaturas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.miniaturas img {
+    width: 60px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 2px solid transparent;
+}
+
+.miniaturas img:hover {
+    border-color: #bfa06e;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    margin-top: 15px;
+    background: #25d366;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>NARCISO</h1>
+    <p>Joyería de Oro Laminado</p>
+</header>
+
+<!-- BOTÓN MENÚ -->
+<button class="boton-menu" onclick="toggleMenu()">☰</button>
+
+<!-- MENÚ LATERAL -->
+<div class="menu-lateral" id="menu">
+    <h2>Categorías</h2>
+    <button onclick="mostrar('pulseras')">Pulseras</button>
+    <button onclick="mostrar('relojes')">Relojes</button>
+    <button onclick="mostrar('collares')">Collares</button>
+    <button onclick="mostrar('dijes')">Dijes</button>
+</div>
+
+<div class="contenido">
+
+
+    <!-- DESCRIPCIÓN -->
+    <div class="descripcion">
+        <h2>Sobre Nosotros</h2>
+        <p>
+            Somos una marca dedicada a la venta de joyería de oro laminado,
+            ofreciendo piezas elegantes, duraderas y perfectas para cualquier ocasión.
+        </p>
+    </div>
+
+  <!-- PULSERAS -->
+<div id="pulseras" class="productos activo">
+
+    <div class="producto">
+        <img src="img/pulserac1.png" alt="Pulsera tejida" />
+        <h3>Pulsera tejida</h3>
+        <p>$150 MXN</p>
+        <button onclick="abrirProducto(
+            'Pulsera Clásica',
+            '$150 MXN',
+            ['img/pulserac1.png']
+        )">Ver producto</button>
+    </div>
+
+    <div class="producto">
+        <img src="img/cadena1.png" alt="Pulsera forma de cadena"/>
+        <h3>Cadena 21 cm</h3>
+        <p>$120 MXN</p>
+        <button onclick="abrirProducto(
+            'Cadena',
+            '$120 MXN',
+            ['img/cadena1.png', 'img/cadena12.png']
+        )">Ver producto</button>
+    </div>
+
+    <!-- ✅ ESTA VA AQUÍ DENTRO -->
+    <div class="producto">
+        <img src="img/pulserat1.png" alt="Cadena"/>
+        <h3>Pulsera 20 cm</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Pulsera',
+            '$130 MXN',
+            ['img/pulserat1.png', 'img/pulserat12.png']
+        )">Ver producto</button>
+    </div>
+
+    <div class="producto">
+        <img src="img/brazalete1.png" alt="Brazalete plata"/>
+        <h3>Brazalete plata</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'brazalete',
+            '$130 MXN',
+            ['img/brazalete1.png', 'img/brazalete2.png']
+        )">Ver producto</button>
+    </div>
+
+    <div class="producto">
+        <img src="img/pulseramariposaycora.png" alt="Brazalete de bolitas"/>
+        <h3>Brazalete de mariposa con corazón</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Brazalete de mariposa con corazón',
+            '$130 MXN',
+            ['img/pulseramariposaycora.png']
+        )">Ver producto</button>
+    </div>
+
+    <div class="producto">
+        <img src="img/cadenabrillante.png" alt="Cadena brillante"/>
+        <h3>Cadena brillante</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Candena',
+            '$130 MXN',
+            ['img/cadenabrillante.png','cadenabrillante1.png']
+        )">Ver producto</button>
+    </div>
+
+    <div class="producto">
+        <img src="img/pulseraconbolita.png" alt="Pulsera"/>
+        <h3>Pulsera</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Pulsera',
+            '$130 MXN',
+            ['img/pulseraconbolita.png']
+        )">Ver producto</button>
+    </div>
+
+    <div class="producto">
+        <img src="img/cadenadelgada.png" alt="Cadena delgada"/>
+        <h3>Cadena delgada</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Candena',
+            '$130 MXN',
+            ['img/cadenadelgada.png']
+        )">Ver producto</button>
+    </div>
+  <div class="producto">
+        <img src="img/cadenafinaconcorazon.png" alt="Cadena delgada con corazón"/>
+        <h3>Cadena delgada con corazón</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Candena',
+            '$130 MXN',
+            ['img/cadenadelgada.png']
+        )">Ver producto</button>
+    </div>
+    <div class="producto">
+        <img src="img/cadenadebolitas.png" alt="pulsera con bolitas"/>
+        <h3>Pulsera con bolitas</h3>
+        <p>$130 MXN</p>
+        <button onclick="abrirProducto(
+            'Candena',
+            '$130 MXN',
+            ['img/cadenadebolitas.png']
+        )">Ver producto</button>
+    </div>
+  
+
+</div> <!-- 🔒 AQUÍ se cierra pulseras -->
+
+    <!-- relojes -->
+    <div id="relojes" class="productos">
+        <div class="producto">
+            <img src="img/relojclasico.png" alt="reloj clasico"/>
+            <h3>reloj clasico</h3>
+            <p>$250 MXN</p>
+            <button onclick="abrirProducto(
+                'reloj clasico',
+                '$250 MXN',
+                ['img/relojclasico1.png','img/relojclsasico2.png','img/relojclasico.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/relojpuntos.png" alt="reloj de bolitas"/>
+            <h3>reloj de bolitas</h3>
+            <p>$250 MXN</p>
+            <button onclick="abrirProducto(
+                'reloj de bolitas',
+                '$250 MXN',
+                ['img/relojconbolitasencorrea1.png','img/relojpuntos.png','img/relojpuntos2.png']
+            )">Ver producto</button>
+        </div>
+
+         <div class="producto">
+            <img src="img/relojclrplata.png" alt="reloj color plata"/>
+            <h3>reloj color plata</h3>
+            <p>$200 MXN</p>
+            <button onclick="abrirProducto(
+                'reloj color plata',
+                '$200 MXN',
+                ['img/relojclrplata.png']
+            )">Ver producto</button>
+        </div>
+    </div>
+
+    <!-- COLLARES -->
+    <div id="collares" class="productos">
+        <div class="producto">
+            <img src="img/collarfino1.png">
+            <h3>Collar Fino de 45 cm</h3>
+            <p>$150 MXN</p>
+            <button onclick="abrirProducto(
+                'Collar Fino',
+                '$150 MXN',
+                ['img/collarfino1.png','img/collarfino12.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/triplecdcora.png" alt="Triple cadena de corazón"/>
+            <h3>Triple cadena con dije de corazón</h3>
+            <p>$220 MXN</p>
+            <button onclick="abrirProducto(
+                'Triple cadena con dije de corazón',
+                '$220 MXN',
+                ['img/triplecadenacora.png','img/triplecdcora.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/triplecdluna.png" alt="Triple cadena de luna"/>
+            <h3>Triple cadena con dije de luna</h3>
+            <p>$220 MXN</p>
+            <button onclick="abrirProducto(
+                'Triple cadena con dije de luna',
+                '$220 MXN',
+                ['img/triplecdluna.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/triplecdbag.png" alt="Triple cadena de bolsa"/>
+            <h3>Triple cadena con dije de bolsa</h3>
+            <p>$220 MXN</p>
+            <button onclick="abrirProducto(
+                'Triple cadena con dije de bolsa',
+                '$220 MXN',
+                ['img/triplecdbag.png']
+            )">Ver producto</button>
+        </div>
+
+         <div class="producto">
+            <img src="img/rosario1.png" alt="Rosario"/>
+            <h3>Rosario 46 cm</h3>
+            <p>$220 MXN</p>
+            <button onclick="abrirProducto(
+                'Rosario 46 cm',
+                '$120 MXN',
+                ['img/rosario1.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/cadenatrenzada2.png" alt="Cadena trenzada"/>
+            <h3>Cadena trenzada 45 cm</h3>
+            <p>$220 MXN</p>
+            <button onclick="abrirProducto(
+                'Cadena trenzada 45 cm',
+                '$120 MXN',
+                ['img/cadenatrenzada2.png','img/cadenatrenzada1.png']
+            )">Ver producto</button>
+        </div>
+
+
+         
+    </div>
+
+    <!-- DIJES -->
+    <div id="dijes" class="productos">
+        <div class="producto">
+            <img src="img/dijecorazongrande.png" alt="Dije de corazón"/>
+            <h3>Dije Corazón</h3>
+            <p>$99 MXN</p>
+            <button onclick="abrirProducto(
+                'Dije Corazón',
+                '$99 MXN',
+                ['img/dijecorazongrande.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/dijesanbenito.png" alt="Dije de San Benito"/>
+            <h3>Dije de San Benito</h3>
+            <p>$99 MXN</p>
+            <button onclick="abrirProducto(
+                'Dije San Benito',
+                '$99 MXN',
+                ['img/dijesanbenito.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/dijelove.png" alt="Dije LOVE"/>
+            <h3>Dije love</h3>
+            <p>$99 MXN</p>
+            <button onclick="abrirProducto(
+                'Dije love',
+                '$99 MXN',
+                ['img/dijelove.png']
+            )">Ver producto</button>
+        </div>
+        <div class="producto">
+            <img src="img/dijeluna.png" alt="Dije de luna"/>
+            <h3>Dije de luna</h3>
+            <p>$99 MXN</p>
+            <button onclick="abrirProducto(
+                'Dije de luna',
+                '$99 MXN',
+                ['img/dijeluna.png']
+            )">Ver producto</button>
+        </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="contacto">
+        <a href="https://wa.me/522212671907" target="_blank">
+            Escríbenos por WhatsApp
+        </a>
+        <h2>Contacto</h2>
+        <p>📞 WhatsApp: +52 221 267 1907</p>
+        <p>🕒 Horario: Lunes a Sábado de 10:00 a 7:00</p>
+        <p>📍 Envíos a todo México</p>
+    </div>
+
+</div>
+
+<!-- MODAL PRODUCTO -->
+<div id="modal" class="modal" onclick="cerrarProductoFuera(event)">
+    <div class="modal-contenido">
+        <span class="cerrar" onclick="cerrarProducto()">×</span>
+
+        <img id="imagenPrincipal" class="imagen-principal">
+
+        <div id="miniaturas" class="miniaturas"></div>
+
+        <h2 id="tituloProducto"></h2>
+        <p id="precioProducto"></p>
+
+        <a id="btnWhatsapp" target="_blank" class="btn-whatsapp">
+            Comprar por WhatsApp
+        </a>
+    </div>
+</div>
+
+
+<script>
+// MENÚ LATERAL
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("activo");
+}
+
+function mostrar(categoria) {
+    document.querySelectorAll(".productos").forEach(p => p.classList.remove("activo"));
+    document.getElementById(categoria).classList.add("activo");
+    toggleMenu();
+}
+
+// MODAL PRODUCTO
+// ABRIR MODAL PRODUCTO
+function abrirProducto(nombre, precio, imagenes) {
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("tituloProducto").textContent = nombre;
+    document.getElementById("precioProducto").textContent = precio;
+
+    const principal = document.getElementById("imagenPrincipal");
+    const miniaturas = document.getElementById("miniaturas");
+
+    principal.src = imagenes[0];
+    miniaturas.innerHTML = "";
+
+    imagenes.forEach(img => {
+        const mini = document.createElement("img");
+        mini.src = img;
+        mini.onclick = () => principal.src = img;
+        miniaturas.appendChild(mini);
+    });
+
+    // El botón WhatsApp solo se activa si lo presionas
+    document.getElementById("btnWhatsapp").href =
+        "https://wa.me/522212671907?text=Hola,%20me%20interesa%20el%20producto:%20" + nombre;
+}
+
+// CERRAR MODAL CON LA X
+function cerrarProducto() {
+    document.getElementById("modal").style.display = "none";
+}
+
+// CERRAR MODAL HACIENDO CLIC FUERA DEL CONTENIDO
+function cerrarProductoFuera(event) {
+    if(event.target.id === "modal") {
+        cerrarProducto();
+    }
+}
+
+</script>
+
+</body>
+</html>
+
